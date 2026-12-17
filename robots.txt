@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://squared00.github.io/calculators/sitemap.xml
