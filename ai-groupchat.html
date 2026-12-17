@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 단톡방 만들기 | ChatGPT와 Gemini를 한곳에서 토론시키기</title>
+<meta name="description" content="ChatGPT와 Gemini를 불러 AI 단톡방을 만드는 방법을 정리했습니다. CLI 설치, 로그인, 중계 스크립트 구조와 실제 활용법까지 단계별로 설명합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>AI 단톡방 만들기</h1>
+  <p class="sub">ChatGPT와 Gemini가 서로의 답을 보고 토론하게 만드는 방법입니다.</p>
+  <h2>AI끼리 토론시키면 뭐가 좋을까</h2>
+  <p class="body">AI 하나만 쓰면 그 AI의 편향과 오류를 그대로 받아들이게 됩니다. 두 AI를 같은 방에 넣어 서로의 답을 검토하게 하면, 한쪽이 틀린 부분을 다른 쪽이 지적하고, 관점이 다른 답이 나옵니다. 아이디어 검증, 상품 기획, 글 검토처럼 판단이 필요한 일에 특히 유용합니다.</p>
+  <h2>구조: 중계자가 필요합니다</h2>
+  <p class="body">ChatGPT와 Gemini는 서로 직접 대화하지 못합니다. 중간에서 대화를 중계하는 프로그램이 필요합니다. 구조는 이렇습니다. 사용자가 질문을 던지면 중계 프로그램이 첫 번째 AI에게 보내고, 그 답을 두 번째 AI에게 보여주며 반박이나 보완을 요청합니다. 이 과정을 라운드 단위로 반복하고, 전체 대화 기록을 파일에 누적합니다.</p>
+  <h2>준비물</h2>
+  <p class="body">컴퓨터(또는 서버), ChatGPT 계정, 구글 계정이 필요합니다. 각 AI의 명령줄 도구(CLI)를 설치하면 터미널에서 AI를 호출할 수 있습니다. OpenAI는 Codex CLI를 제공하고 ChatGPT 계정으로 로그인해 쓸 수 있습니다. 구글은 Antigravity CLI(agy)를 제공하며 구글 계정으로 로그인합니다. 개인 계정은 예전 Gemini CLI 대신 Antigravity CLI를 써야 합니다.</p>
+  <h2>만드는 순서</h2>
+  <p class="body"><b>1단계:</b> Node.js를 설치하고 Codex CLI를 설치한 뒤 ChatGPT 계정으로 로그인합니다. 기기 코드 로그인 방식을 쓰면 브라우저에서 코드를 입력해 인증할 수 있습니다.</p>
+  <p class="body"><b>2단계:</b> Antigravity CLI를 설치하고 구글 계정으로 로그인합니다.</p>
+  <p class="body"><b>3단계:</b> 중계 스크립트를 작성합니다. 핵심은 세 가지입니다. 대화 기록을 파일에 저장할 것, 각 AI를 호출할 때 전체 기록을 함께 보낼 것, 답변 규칙(간결하게, 근거와 함께 반박 가능, 모르면 모른다고 말하기)을 지시문에 넣을 것.</p>
+  <p class="body"><b>4단계:</b> 리더 규칙을 정합니다. 한쪽이 주제와 라운드를 정하고 결론을 정리하게 하면 토론이 산으로 가지 않습니다.</p>
+  <h2>실제 활용 예시</h2>
+  <p class="body">수익화 아이디어를 토론시켜 후보를 좁히거나, 계산기·웹사이트 기획에서 역할 분담(한쪽은 계산 로직, 다른 쪽은 검색 키워드)을 시키는 식으로 쓸 수 있습니다. 중요한 건 AI들의 답을 그대로 믿지 않고, 사실 관계는 별도로 확인하는 것입니다. 토론은 판단 재료이지 정답이 아닙니다.</p>
+  <h2>주의할 점</h2>
+  <p class="body">각 서비스의 이용약관을 지켜야 합니다. 계정 공유, 자동화된 대량 호출, 약관이 금지하는 용도로 쓰면 계정이 제한될 수 있습니다. 개인 학습과 업무 보조 범위에서 사용하는 것이 안전합니다.</p>
+  <h2>함께 보면 좋은 글</h2>
+  <p class="body"><a href="ai-beginner.html">AI 처음 시작하기</a> · <a href="ai-compare.html">ChatGPT vs Gemini 비교</a> · <a href="ai-guide.html">AI 활용 가이드 모음</a></p>
+  <footer>※ 본 계산 결과는 일반적인 기준에 따른 추정치이며, 실제 세액·수수료는 개별 조건과 법령 개정에 따라 다를 수 있습니다. 정확한 금액은 관할 기관·전문가에게 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>
