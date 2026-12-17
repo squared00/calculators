@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>전월세 전환율 계산기 | 전세 보증금 월세 환산 계산</title>
+<meta name="description" content="전월세 전환 계산기. 전세 보증금을 월세로, 월세를 전세로 환산할 때 적정 월세와 보증금을 법정 전환율 기준으로 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>전월세 전환율 계산기</h1>
+  <p class="sub">전세 보증금을 월세로 바꿀 때 적정한 월세를 계산합니다.</p>
+  <div class="card">
+    <label>전세 보증금 (원)</label>
+    <input type="number" id="jeonse" value="300000000" min="0">
+    <label>월세 계약 보증금 (원)</label>
+    <input type="number" id="deposit" value="50000000" min="0">
+    <label>전환율 (연 %) <span class="hint">법정 상한은 기준금리+2% 수준</span></label>
+    <input type="number" id="rate" value="5.0" step="0.1" min="0">
+  </div>
+  <div class="card result">
+    <div>적정 월세</div>
+    <div class="big" id="monthly">-</div>
+    <table>
+      <tr><td>보증금 차액</td><td id="r-diff">-</td></tr>
+      <tr><td>연 환산액</td><td id="r-year">-</td></tr>
+    </table>
+  </div>
+  <h2>전환율이란?</h2>
+  <p class="body">전세 보증금을 월세로 전환할 때 적용하는 비율입니다. 월세 = (전세 보증금 − 월세 보증금) × 전환율 ÷ 12로 계산합니다. 주택임대차보호법상 전환율 상한은 한국은행 기준금리에 2%를 더한 값과 연 10% 중 낮은 값입니다. 반대로 월세를 전세로 환산할 때는 월세 × 12 ÷ 전환율을 보증금에 더합니다.</p>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const diff=Math.max(0,($('jeonse').value||0)-($('deposit').value||0));
+  const rate=(+$('rate').value||0)/100;
+  $('monthly').textContent=won(diff*rate/12);
+  $('r-diff').textContent=won(diff);
+  $('r-year').textContent=won(diff*rate);
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+  <footer>※ 본 계산 결과는 일반적인 기준에 따른 추정치이며, 실제 세액·수수료는 개별 조건과 법령 개정에 따라 다를 수 있습니다. 정확한 금액은 관할 기관·전문가에게 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>

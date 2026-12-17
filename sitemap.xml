@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://squared00.github.io/calculators/</loc></url>
-  <url><loc>https://squared00.github.io/calculators/delivery.html</loc></url>
-  <url><loc>https://squared00.github.io/calculators/freelance.html</loc></url>
-  <url><loc>https://squared00.github.io/calculators/loan.html</loc></url>
-  <url><loc>https://squared00.github.io/calculators/salary.html</loc></url>
-  <url><loc>https://squared00.github.io/calculators/about.html</loc></url>
-  <url><loc>https://squared00.github.io/calculators/privacy.html</loc></url>
+  <url><loc>https://squared00.github.io/</loc></url>
+  <url><loc>https://squared00.github.io/delivery.html</loc></url>
+  <url><loc>https://squared00.github.io/freelance.html</loc></url>
+  <url><loc>https://squared00.github.io/loan.html</loc></url>
+  <url><loc>https://squared00.github.io/salary.html</loc></url>
+  <url><loc>https://squared00.github.io/acquisition-tax.html</loc></url>
+  <url><loc>https://squared00.github.io/capital-gains-tax.html</loc></url>
+  <url><loc>https://squared00.github.io/broker-fee.html</loc></url>
+  <url><loc>https://squared00.github.io/rent-conversion.html</loc></url>
+  <url><loc>https://squared00.github.io/about.html</loc></url>
+  <url><loc>https://squared00.github.io/privacy.html</loc></url>
 </urlset>
