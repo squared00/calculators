@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연봉 실수령액 계산기 | 월급 세후 실수령액 계산</title>
+<meta name="description" content="연봉 실수령액 계산기. 연봉을 입력하면 국민연금, 건강보험, 고용보험, 소득세를 공제한 월 실수령액을 추정합니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>연봉 실수령액 계산기</h1>
+  <p class="sub">4대보험과 소득세를 공제한 월 실수령액 추정치입니다. 부양가족 본인 1인, 비과세액 월 20만 원 기준입니다.</p>
+  <div class="ad">광고 영역</div>
+  <div class="card">
+    <label>연봉 (원) <span class="hint">세전, 퇴직금 별도</span></label>
+    <input type="number" id="annual" value="50000000" min="0">
+    <label>월 비과세액 (원)</label>
+    <input type="number" id="nontax" value="200000" min="0">
+  </div>
+  <div class="card result">
+    <div>월 실수령액 (추정)</div>
+    <div class="big" id="net">-</div>
+    <table>
+      <tr><td>월 급여 (세전)</td><td id="r-gross">-</td></tr>
+      <tr><td>국민연금 4.5%</td><td id="r-pension">-</td></tr>
+      <tr><td>건강보험 3.545%</td><td id="r-health">-</td></tr>
+      <tr><td>장기요양보험</td><td id="r-care">-</td></tr>
+      <tr><td>고용보험 0.9%</td><td id="r-emp">-</td></tr>
+      <tr><td>소득세+지방소득세 (추정)</td><td id="r-tax">-</td></tr>
+    </table>
+  </div>
+  <div class="ad">광고 영역</div>
+  <h2>공제 항목 설명</h2>
+  <p class="body">월급에서는 국민연금(4.5%), 건강보험(3.545%), 장기요양보험(건강보험료의 12.95%), 고용보험(0.9%)이 공제되고, 근로소득세와 지방소득세가 원천징수됩니다. 소득세는 간이세액표 기준으로 부양가족 수와 비과세액에 따라 달라지며, 연말정산에서 최종 정산됩니다.</p>
+  <footer>※ 보험료율과 세액은 연도·개인 조건에 따라 달라지는 추정치입니다. 정확한 금액은 급여명세서를 확인하세요.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function incomeTax(monthlyTaxable){
+  // 근로소득공제·기본공제·근로소득세액공제를 단순화한 연세액 추정 후 월할
+  const annual=monthlyTaxable*12;
+  let ded;
+  if(annual<=5000000)ded=annual*0.7;
+  else if(annual<=15000000)ded=3500000+(annual-5000000)*0.4;
+  else if(annual<=45000000)ded=7500000+(annual-15000000)*0.15;
+  else if(annual<=100000000)ded=12000000+(annual-45000000)*0.05;
+  else ded=14750000+(annual-100000000)*0.02;
+  ded=Math.min(ded,20000000);
+  const base=Math.max(0,annual-ded-1500000);
+  const brackets=[[14000000,0.06,0],[50000000,0.15,1260000],[88000000,0.24,5760000],[150000000,0.35,15440000],[300000000,0.38,19940000],[500000000,0.40,25940000],[1000000000,0.42,35940000],[Infinity,0.45,65940000]];
+  let tax=0;
+  for(const[limit,rate,sub]of brackets){ if(base<=limit){tax=base*rate-sub;break;} }
+  let credit;
+  if(tax<=1300000)credit=tax*0.55; else credit=715000+(tax-1300000)*0.3;
+  credit=Math.min(credit,740000);
+  return Math.max(0,tax-credit)/12;
+}
+function calc(){
+  const gross=(+$('annual').value||0)/12;
+  const taxable=Math.max(0,gross-(+$('nontax').value||0));
+  const pension=Math.min(taxable,6170000)*0.045;
+  const health=taxable*0.03545;
+  const care=health*0.1295;
+  const emp=taxable*0.009;
+  const tax=incomeTax(taxable)*1.1;
+  $('net').textContent=won(gross-pension-health-care-emp-tax);
+  $('r-gross').textContent=won(gross);
+  $('r-pension').textContent='-'+won(pension);
+  $('r-health').textContent='-'+won(health);
+  $('r-care').textContent='-'+won(care);
+  $('r-emp').textContent='-'+won(emp);
+  $('r-tax').textContent='-'+won(tax);
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

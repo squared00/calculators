@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대출 이자 계산기 | 원리금균등·원금균등 월 상환액 계산</title>
+<meta name="description" content="대출 이자 계산기. 대출금액, 연이율, 기간을 입력하면 원리금균등·원금균등·만기일시 상환 방식별 월 상환액과 총 이자를 계산합니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>대출 이자 계산기</h1>
+  <p class="sub">상환 방식별 월 상환액과 총 이자를 비교합니다.</p>
+  <div class="ad">광고 영역</div>
+  <div class="card">
+    <label>대출금액 (원)</label>
+    <input type="number" id="principal" value="100000000" min="0">
+    <div class="row">
+      <div><label>연이율 (%)</label><input type="number" id="rate" value="4.5" step="0.01" min="0"></div>
+      <div><label>기간 (개월)</label><input type="number" id="months" value="360" min="1"></div>
+    </div>
+    <label>상환 방식</label>
+    <select id="type">
+      <option value="equal-payment">원리금균등상환</option>
+      <option value="equal-principal">원금균등상환</option>
+      <option value="bullet">만기일시상환</option>
+    </select>
+  </div>
+  <div class="card result">
+    <div id="label-first">월 상환액</div>
+    <div class="big" id="monthly">-</div>
+    <table>
+      <tr><td>총 이자</td><td id="r-interest">-</td></tr>
+      <tr><td>총 상환액</td><td id="r-total">-</td></tr>
+      <tr><td>첫 달 이자</td><td id="r-first-interest">-</td></tr>
+    </table>
+  </div>
+  <div class="ad">광고 영역</div>
+  <h2>상환 방식 차이</h2>
+  <p class="body">원리금균등상환은 매달 같은 금액을 내는 방식으로 자금 계획이 쉽습니다. 원금균등상환은 원금을 똑같이 나눠 갚아 초반 상환액이 크지만 총 이자가 가장 적습니다. 만기일시상환은 기간 중 이자만 내고 만기에 원금을 한 번에 갚아 총 이자가 가장 많습니다.</p>
+  <h2>주의할 점</h2>
+  <p class="body">실제 대출은 거치기간, 중도상환수수료, 금리 변동 조건에 따라 상환액이 달라집니다. 이 계산기는 고정금리·거치기간 없음 기준의 추정치입니다.</p>
+  <footer>※ 본 계산 결과는 추정치이며 실제 상환액과 다를 수 있습니다.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const P=+$('principal').value||0, r=(+$('rate').value||0)/100/12, n=Math.max(1,+$('months').value||1), t=$('type').value;
+  let first=0,totalInterest=0;
+  if(t==='equal-payment'){
+    const m=r>0?P*r/(1-Math.pow(1+r,-n)):P/n;
+    first=m; totalInterest=m*n-P;
+    $('label-first').textContent='월 상환액 (매달 동일)';
+  }else if(t==='equal-principal'){
+    const princ=P/n; first=princ+P*r;
+    totalInterest=r*P*(n+1)/2;
+    $('label-first').textContent='첫 달 상환액 (점차 감소)';
+  }else{
+    first=P*r; totalInterest=P*r*n;
+    $('label-first').textContent='월 이자 (만기에 원금 상환)';
+  }
+  $('monthly').textContent=won(first);
+  $('r-interest').textContent=won(totalInterest);
+  $('r-total').textContent=won(P+totalInterest);
+  $('r-first-interest').textContent=won(P*r);
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
