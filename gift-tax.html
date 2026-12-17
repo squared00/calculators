@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>증여세 계산기 | 증여재산공제·증여세율 계산</title>
+<meta name="description" content="증여세 계산기. 증여재산가액과 증여자와의 관계를 입력하면 증여재산공제와 증여세를 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>증여세 계산기</h1>
+  <p class="sub">가족 간 증여 시 증여재산공제를 반영한 증여세를 추정합니다.</p>
+  <div class="card">
+    <label>증여재산가액 (원)</label>
+    <input type="number" id="amount" value="100000000" min="0">
+    <label>증여자와의 관계</label>
+    <select id="rel">
+      <option value="spouse">배우자 (공제 6억 원)</option>
+      <option value="adult" selected>성인 자녀·부모 등 직계존비속 (공제 5천만 원)</option>
+      <option value="minor">미성년 자녀 (공제 2천만 원)</option>
+      <option value="other">기타 친족 (공제 1천만 원)</option>
+      <option value="none">타인 (공제 없음)</option>
+    </select>
+  </div>
+  <div class="card result">
+    <div>증여세 (신고세액공제 반영)</div>
+    <div class="big" id="total">-</div>
+    <table>
+      <tr><td>증여재산공제</td><td id="r-ded">-</td></tr>
+      <tr><td>과세표준</td><td id="r-base">-</td></tr>
+      <tr><td>적용 세율</td><td id="r-rate">-</td></tr>
+    </table>
+  </div>
+  <h2>증여세율과 공제</h2>
+  <p class="body">증여세는 과세표준 1억 원 이하 10%, 5억 원 이하 20%, 10억 원 이하 30%, 30억 원 이하 40%, 30억 원 초과 50%의 누진세율이 적용됩니다. 증여재산공제는 10년간 합산 기준으로 배우자 6억 원, 성인 직계존비속 5천만 원, 미성년 직계존비속 2천만 원, 기타 친족 1천만 원입니다. 기한 내 신고하면 산출세액의 3%를 공제받습니다. 10년 이내 동일인에게 받은 증여는 합산 과세됩니다.</p>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const amt=+$('amount').value||0;
+  const dedMap={spouse:600000000,adult:50000000,minor:20000000,other:10000000,none:0};
+  const ded=Math.min(amt,dedMap[$('rel').value]);
+  const base=Math.max(0,amt-ded);
+  const brackets=[[100000000,0.1,0],[500000000,0.2,10000000],[1000000000,0.3,60000000],[3000000000,0.4,160000000],[Infinity,0.5,460000000]];
+  let tax=0,rate=0;
+  for(const[limit,r,sub]of brackets){ if(base<=limit){tax=Math.max(0,base*r-sub);rate=r;break;} }
+  $('total').textContent=won(tax*0.97);
+  $('r-ded').textContent='-'+won(ded);
+  $('r-base').textContent=won(base);
+  $('r-rate').textContent=(rate*100)+'%';
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+  <footer>※ 본 계산 결과는 일반적인 기준에 따른 추정치이며, 실제 세액·수수료는 개별 조건과 법령 개정에 따라 다를 수 있습니다. 정확한 금액은 관할 기관·전문가에게 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>

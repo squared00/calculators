@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>퇴직금 계산기 | 평균임금·근속기간 법정 퇴직금 계산</title>
+<meta name="description" content="퇴직금 계산기. 월 평균임금과 근속기간을 입력하면 법정 퇴직금 예상액을 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>퇴직금 계산기</h1>
+  <p class="sub">1년 이상 근무한 근로자의 법정 퇴직금을 추정합니다.</p>
+  <div class="card">
+    <label>월 평균임금 (원) <span class="hint">퇴직 전 3개월 평균, 상여·수당 포함</span></label>
+    <input type="number" id="wage" value="3500000" min="0">
+    <div class="row">
+      <div><label>근속 연수</label><input type="number" id="years" value="5" min="0"></div>
+      <div><label>추가 개월</label><input type="number" id="months" value="0" min="0" max="11"></div>
+    </div>
+  </div>
+  <div class="card result">
+    <div>예상 퇴직금 (세전)</div>
+    <div class="big" id="total">-</div>
+    <table>
+      <tr><td>1일 평균임금</td><td id="r-day">-</td></tr>
+      <tr><td>총 재직일수 (추정)</td><td id="r-days">-</td></tr>
+    </table>
+  </div>
+  <h2>계산 방식</h2>
+  <p class="body">법정 퇴직금은 1일 평균임금 × 30일 × (총 재직일수 ÷ 365)로 계산합니다. 1일 평균임금은 퇴직 전 3개월 임금 총액을 그 기간 일수로 나눈 값이며, 상여금과 연차수당은 연간 금액의 3/12을 포함합니다. 주 15시간 이상, 1년 이상 근무한 경우에 지급 의무가 발생합니다. 퇴직소득세는 근속연수에 따라 별도로 공제됩니다.</p>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const wage=+$('wage').value||0, days=((+$('years').value||0)*12+(+$('months').value||0))*365/12;
+  const day=wage*3/91.3;
+  $('total').textContent=won(day*30*days/365);
+  $('r-day').textContent=won(day);
+  $('r-days').textContent=Math.round(days).toLocaleString()+'일';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+  <footer>※ 본 계산 결과는 일반적인 기준에 따른 추정치이며, 실제 세액·수수료는 개별 조건과 법령 개정에 따라 다를 수 있습니다. 정확한 금액은 관할 기관·전문가에게 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>

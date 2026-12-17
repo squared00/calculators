@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실업급여 계산기 | 구직급여 일액·소정급여일수 계산</title>
+<meta name="description" content="실업급여(구직급여) 계산기. 퇴직 전 월급, 나이, 고용보험 가입기간으로 1일 구직급여와 총 예상 수령액을 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>실업급여 계산기</h1>
+  <p class="sub">구직급여 1일 지급액과 총 예상 수령액을 추정합니다. 수급자격은 고용센터가 판단합니다.</p>
+  <div class="card">
+    <label>퇴직 전 월 평균임금 (원)</label>
+    <input type="number" id="wage" value="3000000" min="0">
+    <div class="row">
+      <div><label>퇴직 당시 나이</label><input type="number" id="age" value="35" min="0"></div>
+      <div><label>고용보험 가입기간 (년)</label><input type="number" id="years" value="5" min="0" step="0.5"></div>
+    </div>
+  </div>
+  <div class="card result">
+    <div>총 예상 수령액</div>
+    <div class="big" id="total">-</div>
+    <table>
+      <tr><td>1일 구직급여</td><td id="r-day">-</td></tr>
+      <tr><td>소정급여일수</td><td id="r-days">-</td></tr>
+    </table>
+  </div>
+  <h2>계산 방식</h2>
+  <p class="body">1일 구직급여는 퇴직 전 평균임금의 60%이며, 상한액과 하한액이 적용됩니다. 소정급여일수는 나이와 고용보험 가입기간에 따라 120일에서 270일까지 정해집니다. 실업급여는 비자발적 이직 등 수급자격을 충족해야 하며, 재취업 활동 요건도 있습니다.</p>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const wage=+$('wage').value||0, age=+$('age').value||0, y=+$('years').value||0;
+  let day=wage*12/365*0.6;
+  day=Math.min(day,68100); day=Math.max(day,66048);
+  const table= age<50? [120,150,180,210,240] : [120,180,210,240,270];
+  const idx= y<1?0 : y<3?1 : y<5?2 : y<10?3 : 4;
+  const days=table[idx];
+  $('total').textContent=won(day*days);
+  $('r-day').textContent=won(day);
+  $('r-days').textContent=days+'일';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+  <footer>※ 본 계산 결과는 일반적인 기준에 따른 추정치이며, 실제 세액·수수료는 개별 조건과 법령 개정에 따라 다를 수 있습니다. 정확한 금액은 관할 기관·전문가에게 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>
