@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엑셀 중복값 찾기 ChatGPT 프롬프트 | 지우기 전에 표시·검산하는 복붙 문장</title>
+<meta name="description" content="엑셀 중복값 찾기를 ChatGPT·Gemini에 맡기는 복사 붙여넣기 프롬프트. 한 열 중복 표시, 두 열 동시 중복, 두 번째부터 표시, 지우기 전 개수 검산까지 예시 표와 수식으로 정리했습니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="ai-guide.html">← AI 활용 가이드</a></nav>
+  <h1>엑셀 중복값 찾기, ChatGPT 복붙 프롬프트</h1>
+  <p class="sub">같은 주문번호·이름이 두 번 들어갔는지, 지우기 전에 표시부터 하세요. 아래 문장을 복사해 붙여넣고 대괄호만 바꾸면 됩니다.</p>
+  <figure class="fig"><img src="images/ai-excel-duplicates-example.png" alt="주문번호 A-101이 두 번 나온 예시 표와 중복 표시 수식" loading="lazy"><figcaption>설명용 가짜 데이터입니다. C열 수식이 겹친 주문번호 두 줄에 모두 '중복'을 표시합니다.</figcaption></figure>
+
+  <h2>먼저 정할 것: 무엇을 중복으로 볼까</h2>
+  <p class="body">중복 제거에서 가장 많이 틀리는 건 방법이 아니라 기준 열입니다. 주문번호 하나만 같으면 중복인지, 이름과 연락처가 둘 다 같아야 중복인지 먼저 정하세요. 그리고 원본 시트를 복사해 사본에서 작업하세요. 중복 제거는 되돌리기 어렵고, 첫 번째 줄만 남기고 나머지를 지웁니다.</p>
+
+  <h2>프롬프트 1: 한 열에서 중복 표시 수식 받기</h2>
+  <p class="body">ChatGPT·Gemini 대화창에 아래 문장을 복사해 붙여넣으세요. 파일 자체를 올릴 필요 없이 열 위치만 알려주면 됩니다.</p>
+  <p class="body"><b>"엑셀에서 중복값을 찾고 싶어. 데이터는 [A2:A500]에 있고 제목 행은 1행이야. 지우지는 말고, 옆 [C열]에 중복인 줄만 '중복'이라고 표시하는 수식을 줘. 수식을 어느 셀에 붙여넣고 어떻게 아래로 채우는지도 순서대로 알려줘. 마지막에 중복이 몇 줄인지 세는 검산 수식도 함께 줘."</b></p>
+  <p class="body">답을 기다리지 않고 바로 쓰려면 이 수식을 C2에 붙여넣고 아래로 채우세요. 범위는 본인 데이터 끝 행에 맞게 바꾸면 됩니다.</p>
+  <p class="body"><b>=IF(COUNTIF($A$2:$A$500,A2)&gt;1,"중복","")</b></p>
+  <p class="body">첫 줄은 남기고 두 번째로 나온 줄부터만 표시하고 싶으면 범위의 시작만 고정하세요.</p>
+  <p class="body"><b>=IF(COUNTIF($A$2:A2,A2)&gt;1,"중복(2번째부터)","")</b></p>
+
+  <h2>프롬프트 2: 두 열이 모두 같을 때만 중복으로 보기</h2>
+  <p class="body">이름이 같아도 다른 사람일 수 있죠. 이름과 연락처처럼 두 열이 모두 같아야 중복인 경우입니다.</p>
+  <p class="body"><b>"엑셀 [A열 이름]과 [B열 연락처]가 둘 다 같은 줄만 중복으로 표시하고 싶어. 데이터는 [2행부터 500행]까지야. [C열]에 넣을 COUNTIFS 수식과, 중복 줄 수 검산 방법을 알려줘. 이름만 같고 연락처가 다른 줄은 중복으로 표시되면 안 돼."</b></p>
+  <p class="body">바로 쓰는 수식은 이렇습니다.</p>
+  <p class="body"><b>=IF(COUNTIFS($A$2:$A$500,A2,$B$2:$B$500,B2)&gt;1,"중복","")</b></p>
+
+  <h2>프롬프트 3: 지우기 전에 검산하기</h2>
+  <p class="body">표시가 끝났으면 지우기 전에 개수를 확인하세요. 아래 문장으로 AI에게 검산 순서를 받아도 되고, 직접 세도 됩니다.</p>
+  <p class="body"><b>"중복 표시를 마쳤어. 지우기 전에 확인할 검산 순서를 알려줘. 전체 줄 수, 중복으로 표시된 줄 수, 지운 뒤 남아야 할 줄 수를 각각 어떤 수식으로 세는지 포함해줘."</b></p>
+  <ul class="body">
+    <li>전체 줄 수: <b>=COUNTA(A2:A500)</b></li>
+    <li>중복 표시 줄 수: <b>=COUNTIF(C2:C500,"중복")</b></li>
+    <li>고유한 값 개수(최신 엑셀): <b>=COUNTA(UNIQUE(A2:A500))</b></li>
+  </ul>
+  <p class="body">중복 제거(데이터 탭 → 중복 제거)를 실행한 뒤 남은 줄 수가 고유한 값 개수와 같은지 대조하면 됩니다. 숫자가 어긋나면 기준 열을 잘못 골랐을 가능성이 큽니다.</p>
+
+  <h2>눈에는 같은데 중복으로 안 잡힐 때</h2>
+  <p class="body">앞뒤 띄어쓰기가 붙은 값, 숫자로 저장된 값과 문자로 저장된 값은 엑셀이 다른 값으로 읽습니다. AI에게 이렇게 물어보세요.</p>
+  <p class="body"><b>"눈에는 똑같아 보이는데 중복으로 표시되지 않는 값이 있어. 앞뒤 공백이나 숫자·문자 형식 차이 때문인지 확인하는 방법과, TRIM으로 정리하는 순서를 알려줘. 원본을 망가뜨리지 않게 옆 열에서 정리하는 방식으로 해줘."</b></p>
+
+  <h2>주의할 점</h2>
+  <p class="body">고객 명단처럼 개인정보가 든 파일은 AI에 그대로 올리지 마세요. 이 가이드는 열 위치만 알려주고 수식을 받는 방식이라 파일을 올릴 필요가 없습니다. AI가 준 수식은 범위가 본인 데이터와 맞는지 확인하고, 사본 시트에서 먼저 시험한 뒤 원본에 적용하세요. 색으로만 보고 싶으면 홈 탭 → 조건부 서식 → 셀 강조 표시 규칙 → 중복 값을 쓰면 됩니다.</p>
+
+  <h2>함께 보면 좋은 글</h2>
+  <p class="body"><a href="ai-excel.html">AI로 엑셀 수식·자동화하기</a> · <a href="ai-prompt.html">프롬프트 잘 쓰는 법</a> · <a href="ai-budget.html">AI로 가계부 결산하기</a> · <a href="ai-guide.html">AI 활용 가이드 모음</a></p>
+  <div style="border:1px solid #d5dae0;border-radius:12px;padding:16px;margin:24px 0">
+    <p class="body" style="margin:0"><b>Muse 시작하기</b><br>개인 AI 에이전트 Muse에 가입 후 48시간 이내에 설정에서 초대 코드 <b>W1YY72</b>를 사용하면 Muse 토큰을 받을 수 있습니다. <a href="https://muse.ai/join">muse.ai에서 가입하기</a></p>
+  </div>
+  <footer>※ 본 내용은 일반적인 사용법 안내이며, 엑셀 버전에 따라 함수 지원 여부가 다를 수 있습니다. 중요한 데이터는 사본에서 먼저 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>

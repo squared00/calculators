@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>목표 마진율 판매가 역산 계산기 | 수수료·배송비·부가세 넣고 판매가 정하기</title>
+<meta name="description" content="목표 마진율 판매가 역산 계산기. 원가, 배송·포장비, 판매 수수료율, 광고비 비율, 목표 마진율을 입력하면 그만큼 남는 판매가와 100원 올림 권장가를 계산합니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html">← 계산기 모음</a></nav>
+  <h1>목표 마진율 판매가 역산 계산기</h1>
+  <p class="sub">"20% 남기려면 얼마에 팔아야 하지?"에 답하는 계산기입니다. 마진율은 판매가 대비 남는 비율 기준입니다.</p>
+  <div class="card">
+    <label>개당 원가 (원) <span class="hint">사 오거나 만드는 데 든 비용</span></label>
+    <input type="number" id="cost" value="8000" min="0">
+    <label>개당 배송·포장비 등 고정비 (원) <span class="hint">내가 부담하는 택배비, 포장재 등</span></label>
+    <input type="number" id="fixed" value="3300" min="0">
+    <div class="row">
+      <div><label>판매 수수료율 (%)</label><input type="number" id="fee" value="6" step="0.1" min="0"></div>
+      <div><label>광고비 비율 (%) <span class="hint">매출 대비</span></label><input type="number" id="ad" value="5" step="0.1" min="0"></div>
+    </div>
+    <label>목표 마진율 (%) <span class="hint">판매가 대비 남길 비율</span></label>
+    <input type="number" id="margin" value="20" step="0.5" min="0">
+    <label style="display:flex;align-items:center;gap:8px;font-weight:400"><input type="checkbox" id="vat" checked style="width:auto"> 판매가에 부가세 10% 포함 (일반과세 기준, 부가세 몫 1/11 제외)</label>
+  </div>
+  <div class="card result">
+    <div>필요 판매가</div>
+    <div class="big" id="price">-</div>
+    <table>
+      <tr><td>100원 올림 권장 판매가</td><td id="r-round">-</td></tr>
+      <tr><td>권장가 기준 개당 이익</td><td id="r-profit">-</td></tr>
+      <tr><td>권장가 기준 실제 마진율</td><td id="r-actual">-</td></tr>
+      <tr><td>손익분기 판매가 (이익 0원)</td><td id="r-bep">-</td></tr>
+    </table>
+    <p class="note" id="r-note" style="color:#c9d4e8;margin-top:10px"></p>
+  </div>
+  <figure class="fig"><img src="images/margin-price-example.png" alt="원가 8천 원 상품을 20% 마진으로 팔 때 판매가 18,862원이 나뉘는 예시" loading="lazy"><figcaption>위 기본값 예시입니다. 판매가 안에서 원가·부가세 몫·수수료·광고·이익이 차지하는 몫을 보여줍니다.</figcaption></figure>
+
+  <h2>왜 원가에 20%를 붙이면 안 될까</h2>
+  <p class="body">마진율과 마크업은 다릅니다. 원가 10,000원에 30%를 붙여 13,000원에 팔면 이익 3,000원은 판매가의 23.1%라서 마진율은 30%가 아니라 23.1%입니다. 수수료와 광고비는 판매가에 비례해 나가므로, 목표 마진을 맞추려면 거꾸로 계산해야 합니다.</p>
+  <p class="body"><b>판매가 = (원가 + 고정비) ÷ (1 − 부가세 몫 비율 − 수수료율 − 광고비율 − 목표 마진율)</b></p>
+  <p class="body">부가세 포함 가격이면 부가세 몫 비율은 1/11(약 9.1%), 부가세를 따로 받거나 면세면 0입니다. 수수료율·광고비율·목표 마진율의 합이 100%에 가까워질수록 필요한 판매가가 급격히 커지고, 100% 이상이면 어떤 가격으로도 목표를 맞출 수 없습니다.</p>
+
+  <h2>예시 계산</h2>
+  <p class="body">원가 8,000원, 배송·포장 3,300원, 수수료 6%, 광고 5%, 목표 마진 20%, 부가세 포함이면 분모는 1 − 0.0909 − 0.06 − 0.05 − 0.20 = 0.5991이고, 판매가는 11,300 ÷ 0.5991 ≈ 18,862원입니다. 같은 조건에서 목표 마진만 바꾸면 10%일 때 약 16,164원, 30%일 때 약 22,641원이 필요합니다. 위 기본값이 이 예시와 같으니 본인 숫자로 바꿔 넣어 보세요.</p>
+
+  <h2>자주 묻는 질문</h2>
+  <div class="faq">
+  <p class="body"><b>수수료율은 어디서 확인하나요?</b> 판매처 정산 내역에서 실제 차감된 수수료를 매출로 나눈 비율이 가장 정확합니다. 카테고리·요금제마다 다르므로 이 페이지 기본값(6%)은 예시일 뿐 특정 판매처의 요율이 아닙니다.</p>
+  <p class="body"><b>부가세 몫을 빼는 게 맞나요?</b> 부가세 포함 가격으로 파는 일반과세자는 판매가의 1/11이 부가세 몫이라 이익이 아닙니다. 다만 실제 납부액은 매입세액 공제에 따라 달라지므로, 이 계산기는 부가세 몫 전체를 제외한 보수적인 추정치입니다. 간이과세·면세면 체크를 끄거나 본인 실효 부담으로 조정하세요.</p>
+  <p class="body"><b>할인 행사를 하면요?</b> 할인된 가격에서도 마진이 남는지 보려면 목표 마진율을 낮춰 다시 계산하거나, 손익분기 판매가 아래로 내려가지 않는지 확인하세요.</p>
+  </div>
+
+  <h2>함께 보면 좋은 글</h2>
+  <p class="body"><a href="delivery.html">배달앱 수수료·마진 계산기</a> · <a href="freelance.html">프리랜서 3.3% 세금 계산기</a> · <a href="ai-excel.html">AI로 엑셀 수식·자동화하기</a></p>
+  <footer>※ 본 계산 결과는 입력값 기준 추정치이며 소득세는 반영하지 않았습니다. 실제 정산 금액은 판매처 수수료 정책과 세무 신고 방식에 따라 다를 수 있습니다.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){
+  const C=(+$('cost').value||0)+(+$('fixed').value||0);
+  const fee=(+$('fee').value||0)/100, ad=(+$('ad').value||0)/100, m=(+$('margin').value||0)/100;
+  const vat=$('vat').checked?1/11:0;
+  const denom=1-vat-fee-ad-m, denom0=1-vat-fee-ad;
+  if(denom<=0||C<=0){
+    $('price').textContent='계산 불가';
+    $('r-round').textContent=$('r-profit').textContent=$('r-actual').textContent='-';
+    $('r-bep').textContent=denom0>0&&C>0?won(C/denom0):'-';
+    $('r-note').textContent='※ 수수료율+광고비율+목표 마진율(+부가세 몫)이 100% 이상이면 어떤 판매가로도 목표를 맞출 수 없습니다.';
+    return;
+  }
+  const p=C/denom, round=Math.ceil(p/100)*100;
+  const profit=round-round*vat-round*fee-round*ad-C;
+  $('price').textContent=won(p);
+  $('r-round').textContent=won(round);
+  $('r-profit').textContent=won(profit);
+  $('r-actual').textContent=(profit/round*100).toFixed(1)+'%';
+  $('r-bep').textContent=denom0>0?won(C/denom0):'-';
+  $('r-note').textContent='※ 소득세 미반영 추정치입니다. 부가세 몫은 매입세액 공제 전 기준이라 실제 부담과 다를 수 있습니다.';
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
