@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>엑셀 VLOOKUP #N/A 오류 원인 찾기 | 값은 있는데 안 나올 때 복붙 프롬프트</title>
+<meta name="description" content="엑셀 VLOOKUP #N/A 오류, 표에 값이 있는데도 안 나올 때 원인 5가지 점검 순서와 ChatGPT·Gemini 복붙 프롬프트, 바로 쓰는 해결 수식과 검산 방법을 정리했습니다.">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3573485891720594" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="ai-guide.html">← AI 활용 가이드</a></nav>
+  <h1>엑셀 VLOOKUP #N/A 오류, 값은 있는데 안 나올 때</h1>
+  <p class="sub">#N/A는 "찾는 값을 못 찾았다"는 뜻입니다. 표에 분명히 있는데도 뜬다면 엑셀 눈에는 두 값이 다른 값이라는 뜻이에요. 아래 순서대로 하나씩 지워 나가면 됩니다.</p>
+  <figure class="fig"><img src="images/ai-excel-vlookup-na-example.png" alt="상품코드 P-102 뒤에 공백이 붙어 VLOOKUP 결과가 #N/A로 뜨는 예시 표" loading="lazy"><figcaption>설명용 가짜 데이터입니다. 찾을 코드 뒤에 공백이 하나 붙으면 표의 코드와 다른 값이 되어 #N/A가 뜹니다.</figcaption></figure>
+
+  <h2>먼저 AI에게 진단 순서 받기 (복붙 프롬프트)</h2>
+  <p class="body">ChatGPT·Gemini 대화창에 아래 문장을 복사해 붙여넣고 대괄호만 바꾸세요. 실제 명단·개인정보는 올리지 말고, 열 위치와 수식만 알려주면 됩니다.</p>
+  <p class="body"><b>"엑셀 VLOOKUP에서 #N/A 오류가 떠. 찾을 값은 [D열], 표 범위는 [A2:B100], 지금 수식은 [=VLOOKUP(D2,A2:B100,2)]야. 표에는 값이 분명히 있어. 원인을 하나씩 가려내는 점검 순서를 알려줘. FALSE 누락, 숫자·텍스트 형식, 앞뒤 공백, 범위 고정($), 찾을 값이 표 첫 열에 있는지까지 포함하고, 각 단계마다 빈 셀에서 확인할 검산 수식도 함께 줘. IFERROR로 가리는 방법은 마지막에 따로 알려줘."</b></p>
+
+  <h2>원인 1: 네 번째 인수 FALSE를 안 썼다</h2>
+  <p class="body">VLOOKUP의 네 번째 인수를 비우거나 TRUE로 두면 "가장 가까운 값"을 찾는 근사 일치로 동작합니다. 코드·이름처럼 정확히 같은 값을 찾으려면 FALSE(또는 0)를 반드시 넣으세요.</p>
+  <p class="body"><b>=VLOOKUP(D2,$A$2:$B$100,2,FALSE)</b></p>
+
+  <h2>원인 2: 숫자와 텍스트 형식이 다르다</h2>
+  <p class="body">화면에는 똑같이 1001로 보여도, 숫자로 저장된 1001과 문자로 저장된 "1001"은 다른 값입니다. 빈 셀에서 두 값이 정말 같은지 비교해 보세요. FALSE가 나오면 실제로 다른 값입니다.</p>
+  <p class="body"><b>=D2=A2</b> &nbsp;·&nbsp; <b>=ISNUMBER(D2)</b> 와 <b>=ISNUMBER(A2)</b> 비교</p>
+  <p class="body">찾을 값을 문자로 바꿔 조회하려면 <b>=VLOOKUP(D2&amp;"",$A$2:$B$100,2,FALSE)</b>, 숫자로 바꿔 조회하려면 <b>=VLOOKUP(VALUE(D2),$A$2:$B$100,2,FALSE)</b>를 쓰세요. 단, 앞자리 0이 있는 코드(00123 같은 값)는 숫자로 바꾸면 0이 사라지니 주의하세요.</p>
+
+  <h2>원인 3: 앞뒤 공백이 붙어 있다</h2>
+  <p class="body">"P-102"와 "P-102 "(끝에 공백)는 다른 값입니다. 복사해 온 데이터에 자주 붙어 있어요. 글자 수를 비교하면 바로 드러납니다.</p>
+  <p class="body"><b>=LEN(D2)</b> 와 <b>=LEN(A2)</b> 비교</p>
+  <p class="body">해결은 찾을 값을 TRIM으로 감싸는 것입니다.</p>
+  <p class="body"><b>=VLOOKUP(TRIM(D2),$A$2:$B$100,2,FALSE)</b></p>
+  <p class="body">표 쪽 코드에 공백이 붙은 경우라면, 옆 열에 =TRIM(A2)를 채워 정리한 열을 새 표로 쓰는 편이 안전합니다. 원본을 바로 덮어쓰지는 마세요.</p>
+
+  <h2>원인 4: 범위를 $로 고정하지 않아 아래로 채울 때 밀렸다</h2>
+  <p class="body">첫 줄은 되는데 아래 줄부터 #N/A가 뜬다면 거의 이 경우입니다. $ 없이 채우면 표 범위가 한 행씩 아래로 밀려 표를 벗어납니다. 범위 부분에 $를 붙이세요(범위를 선택하고 F4 키).</p>
+  <p class="body"><b>=VLOOKUP(D2,$A$2:$B$100,2,FALSE)</b></p>
+
+  <h2>원인 5: 찾을 값이 표의 첫 열에 없다</h2>
+  <p class="body">VLOOKUP은 지정한 범위의 맨 왼쪽 열에서만 값을 찾습니다. 찾을 값이 두 번째 열에 있으면 범위를 그 열부터 시작하게 바꾸거나, 최신 엑셀이라면 XLOOKUP을 쓰세요. XLOOKUP은 정확히 일치가 기본이고 왼쪽 열 조회도 됩니다(엑셀 2021 이상·Microsoft 365).</p>
+  <p class="body"><b>=XLOOKUP(D2,$A$2:$A$100,$B$2:$B$100,"없음")</b></p>
+
+  <h2>검산: 정말 없는 값인지 세어 보기</h2>
+  <p class="body">위 다섯 가지를 다 확인했는데도 #N/A라면, 표에 정말 없는 값일 수 있습니다. 개수를 세어 확인하세요.</p>
+  <ul class="body">
+    <li>표에 같은 값이 몇 개인지: <b>=COUNTIF($A$2:$A$100,D2)</b> (0이면 표에 없음)</li>
+    <li>결과 열에서 #N/A가 몇 줄인지: <b>=SUMPRODUCT(--ISNA(E2:E100))</b></li>
+  </ul>
+  <p class="body">정말 없는 값이라 빈칸으로 보여주고 싶을 때만 IFNA로 감싸세요. 원인을 찾기 전에 IFERROR로 가리면 진단 증거가 사라집니다.</p>
+  <p class="body"><b>=IFNA(VLOOKUP(D2,$A$2:$B$100,2,FALSE),"")</b></p>
+
+  <h2>주의할 점</h2>
+  <p class="body">고객 명단처럼 개인정보가 든 파일은 AI에 그대로 올리지 마세요. 이 가이드는 열 위치와 수식만 알려주는 방식이라 파일을 올릴 필요가 없습니다. AI가 준 수식은 범위가 본인 데이터와 맞는지 확인하고, 사본 시트에서 먼저 시험한 뒤 원본에 적용하세요.</p>
+
+  <h2>함께 보면 좋은 글</h2>
+  <p class="body"><a href="ai-excel-duplicates.html">엑셀 중복값 찾기 ChatGPT 프롬프트</a> · <a href="ai-excel.html">AI로 엑셀 수식·자동화하기</a> · <a href="ai-prompt.html">프롬프트 잘 쓰는 법</a> · <a href="ai-guide.html">AI 활용 가이드 모음</a></p>
+  <div style="border:1px solid #d5dae0;border-radius:12px;padding:16px;margin:24px 0">
+    <p class="body" style="margin:0"><b>Muse 시작하기</b><br>개인 AI 에이전트 Muse에 가입 후 48시간 이내에 설정에서 초대 코드 <b>W1YY72</b>를 사용하면 Muse 토큰을 받을 수 있습니다. <a href="https://muse.ai/join">muse.ai에서 가입하기</a></p>
+  </div>
+  <footer>※ 본 내용은 일반적인 사용법 안내이며, 엑셀 버전에 따라 함수 지원 여부가 다를 수 있습니다. 중요한 데이터는 사본에서 먼저 확인하세요.<p style="margin-top:8px"><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></p></footer>
+</div>
+</body>
+</html>
